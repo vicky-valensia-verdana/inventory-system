@@ -1,0 +1,46 @@
+/* ============================================================================
+   TAHAP 5: RESPONSIVITAS UNTUK TABLET & SMARTPHONE
+   ============================================================================ */
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  .content-area {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .stat-value {
+    font-size: 1.12rem;
+  }
+
+  .app-card-header,
+  .app-card-body {
+    padding: 0.9rem 1rem;
+  }
+
+  .toast-container-custom {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+}

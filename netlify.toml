@@ -1,0 +1,24 @@
+[build]
+  publish = "."
+  command = "node -e \"const fs = require('fs'); fs.mkdirSync('assets/js', { recursive: true }); const url = process.env.SUPABASE_URL || ''; const key = process.env.SUPABASE_ANON_KEY || ''; const content = '// File ini dihasilkan otomatis saat build di Netlify (jangan commit nilai rahasia)\\nexport const SUPABASE_CONFIG = { url: ' + JSON.stringify(url) + ', anonKey: ' + JSON.stringify(key) + ' };\\n'; fs.writeFileSync('assets/js/config.generated.js', content);\""
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

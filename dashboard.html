@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Sistem Inventory &amp; Penjualan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarHost"></div>
+
+    <div class="main-wrapper">
+      <div id="topbarHost"></div>
+
+      <main class="content-area">
+        <!-- Filter Periode -->
+        <div class="app-card mb-4">
+          <div class="app-card-body py-3">
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-md-4 col-lg-3">
+                <label for="periodPreset" class="form-label small fw-semibold text-secondary mb-1">Periode Ringkasan</label>
+                <select id="periodPreset" class="form-select form-select-sm">
+                  <option value="today">Hari Ini</option>
+                  <option value="week">Minggu Ini</option>
+                  <option value="month" selected>Bulan Ini</option>
+                  <option value="year">Tahun Ini</option>
+                  <option value="custom">Rentang Tanggal Custom</option>
+                </select>
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2 d-none" id="customStartWrap">
+                <label for="customStartDate" class="form-label small fw-semibold text-secondary mb-1">Dari Tanggal</label>
+                <input type="date" id="customStartDate" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2 d-none" id="customEndWrap">
+                <label for="customEndDate" class="form-label small fw-semibold text-secondary mb-1">Sampai Tanggal</label>
+                <input type="date" id="customEndDate" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-12 col-md-auto">
+                <button type="button" id="applyPeriodBtn" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-funnel me-1"></i>Terapkan
+                </button>
+              </div>
+
+              <div class="col-12 col-lg text-lg-end">
+                <small class="text-muted" id="activePeriodText">Menampilkan data periode aktif</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Kartu Ringkasan -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-4 col-xl-3">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Total Jenis Barang</div>
+                <p class="stat-value" id="statProductTypes">0</p>
+              </div>
+              <div class="stat-icon"><i class="bi bi-boxes"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-3">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Total Stok Barang</div>
+                <p class="stat-value" id="statTotalStock">0</p>
+              </div>
+              <div class="stat-icon"><i class="bi bi-stack"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-3">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Total Transaksi Penjualan</div>
+                <p class="stat-value" id="statSalesCount">0</p>
+              </div>
+              <div class="stat-icon"><i class="bi bi-bag-check"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-3">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Pendapatan Penjualan</div>
+                <p class="stat-value text-primary" id="statSalesRevenue">Rp 0</p>
+              </div>
+              <div class="stat-icon"><i class="bi bi-cash-coin"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-4">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Total Pengeluaran</div>
+                <p class="stat-value text-danger" id="statTotalExpense">Rp 0</p>
+              </div>
+              <div class="stat-icon text-danger bg-danger-subtle"><i class="bi bi-arrow-down-circle"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-xl-4">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Total Laba Kotor</div>
+                <p class="stat-value" id="statGrossProfit">Rp 0</p>
+              </div>
+              <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 col-xl-4">
+            <div class="stat-card d-flex align-items-start justify-content-between gap-2">
+              <div>
+                <div class="stat-label">Total Laba Bersih</div>
+                <p class="stat-value text-success" id="statNetProfit">Rp 0</p>
+              </div>
+              <div class="stat-icon text-success bg-success-subtle"><i class="bi bi-wallet2"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Performa Penjualan -->
+        <div class="app-card mb-4">
+          <div class="app-card-header">
+            <h2 class="app-card-title">Ringkasan Performa Penjualan</h2>
+          </div>
+          <div class="app-card-body">
+            <div class="row g-3 text-center text-md-start">
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Rata-rata Nilai Transaksi</div>
+                <div class="fw-bold fs-6 mt-1" id="perfAvgOrder">Rp 0</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Total Item Terjual</div>
+                <div class="fw-bold fs-6 mt-1" id="perfItemsSold">0 item</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Pendapatan Tambahan</div>
+                <div class="fw-bold fs-6 mt-1" id="perfExtraIncome">Rp 0</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Margin Laba Kotor</div>
+                <div class="fw-bold fs-6 mt-1" id="perfGrossMargin">0%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik Chart.js -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-lg-7">
+            <div class="app-card h-100">
+              <div class="app-card-header">
+                <h2 class="app-card-title">Grafik Tren Penjualan</h2>
+              </div>
+              <div class="app-card-body">
+                <div style="position: relative; height: 280px;">
+                  <canvas id="salesTrendChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="app-card h-100">
+              <div class="app-card-header">
+                <h2 class="app-card-title">Pendapatan vs Pengeluaran</h2>
+              </div>
+              <div class="app-card-body">
+                <div style="position: relative; height: 280px;">
+                  <canvas id="incomeExpenseChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaksi Terbaru & Stok Menipis -->
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <div class="app-card h-100">
+              <div class="app-card-header">
+                <h2 class="app-card-title">Transaksi Penjualan Terbaru</h2>
+                <a href="sales.html" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-modern">
+                  <thead>
+                    <tr>
+                      <th>No. Invoice</th>
+                      <th>Tanggal</th>
+                      <th class="num-col">Total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentSalesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="app-card h-100">
+              <div class="app-card-header">
+                <h2 class="app-card-title">Barang Stok Menipis / Habis</h2>
+                <a href="products.html" class="btn btn-sm btn-outline-primary">Kelola Stok</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-modern">
+                  <thead>
+                    <tr>
+                      <th>Barang</th>
+                      <th class="num-col">Stok</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lowStockBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

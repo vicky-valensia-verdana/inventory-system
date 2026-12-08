@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan - Sistem Inventory &amp; Penjualan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarHost"></div>
+
+    <div class="main-wrapper">
+      <div id="topbarHost"></div>
+
+      <main class="content-area">
+        <!-- Panel Filter & Ekspor -->
+        <div class="app-card mb-4 no-print">
+          <div class="app-card-header">
+            <h2 class="app-card-title">Filter &amp; Ekspor Laporan</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="printReportBtn" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-printer me-1"></i>Cetak
+              </button>
+              <button type="button" id="exportPdfBtn" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
+              </button>
+              <button type="button" id="exportExcelBtn" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
+              </button>
+            </div>
+          </div>
+
+          <div class="app-card-body">
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-md-4 col-lg-3">
+                <label for="reportTypeSelect" class="form-label small fw-semibold text-secondary mb-1">Jenis Laporan</label>
+                <select id="reportTypeSelect" class="form-select form-select-sm">
+                  <option value="stock">1. Laporan Stok Barang</option>
+                  <option value="stock_in">2. Laporan Stok Masuk</option>
+                  <option value="stock_out">3. Laporan Stok Keluar</option>
+                  <option value="sales">4. Laporan Penjualan</option>
+                  <option value="incomes">5. Laporan Pendapatan</option>
+                  <option value="expenses">6. Laporan Pengeluaran</option>
+                  <option value="profit_loss" selected>7. Laporan Laba Rugi</option>
+                </select>
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2">
+                <label for="reportFilterMode" class="form-label small fw-semibold text-secondary mb-1">Mode Periode</label>
+                <select id="reportFilterMode" class="form-select form-select-sm">
+                  <option value="daily">Harian</option>
+                  <option value="monthly" selected>Bulanan</option>
+                  <option value="yearly">Tahunan</option>
+                  <option value="custom">Rentang Tanggal</option>
+                </select>
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2 d-none" id="dailyFilterWrap">
+                <label for="reportDailyDate" class="form-label small fw-semibold text-secondary mb-1">Tanggal</label>
+                <input type="date" id="reportDailyDate" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2" id="monthlyFilterWrap">
+                <label for="reportMonthInput" class="form-label small fw-semibold text-secondary mb-1">Bulan</label>
+                <input type="month" id="reportMonthInput" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2 d-none" id="yearlyFilterWrap">
+                <label for="reportYearInput" class="form-label small fw-semibold text-secondary mb-1">Tahun</label>
+                <input type="number" id="reportYearInput" class="form-control form-control-sm" min="2020" max="2099" />
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2 d-none" id="customStartWrap">
+                <label for="reportStartDate" class="form-label small fw-semibold text-secondary mb-1">Dari Tanggal</label>
+                <input type="date" id="reportStartDate" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-6 col-md-3 col-lg-2 d-none" id="customEndWrap">
+                <label for="reportEndDate" class="form-label small fw-semibold text-secondary mb-1">Sampai Tanggal</label>
+                <input type="date" id="reportEndDate" class="form-control form-control-sm" />
+              </div>
+
+              <div class="col-12 col-md-auto">
+                <button type="button" id="generateReportBtn" class="btn btn-primary btn-sm px-3">
+                  <i class="bi bi-search me-1"></i>Tampilkan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Area Hasil Laporan -->
+        <div class="app-card" id="printableReportCard">
+          <div class="app-card-header">
+            <div>
+              <h2 class="app-card-title" id="reportTitleHeading">Laporan Laba Rugi</h2>
+              <small class="text-muted" id="reportSubtitleText">Periode: -</small>
+            </div>
+            <div class="text-md-end small text-muted" id="reportBusinessMeta"></div>
+          </div>
+
+          <div class="app-card-body">
+            <!-- Kontainer Khusus Laba Rugi -->
+            <div id="profitLossSection" class="d-none">
+              <div class="table-responsive">
+                <table class="table table-modern">
+                  <thead>
+                    <tr>
+                      <th>Komponen Laba Rugi</th>
+                      <th class="num-col" style="width: 220px;">Nominal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="profitLossBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Kontainer Tabel Laporan Lainnya -->
+            <div id="standardReportSection">
+              <div class="table-responsive">
+                <table class="table table-modern" id="reportDataTable">
+                  <thead id="reportTableHead"></thead>
+                  <tbody id="reportTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <script type="module" src="assets/js/reports.js"></script>
+</body>
+</html>
